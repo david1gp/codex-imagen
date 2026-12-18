@@ -86,14 +86,14 @@ The environment layer is process env after dotenv loading (process env wins over
 
 Common flags:
 
-| Flag | Values | Default |
-| --- | --- | --- |
-| `--dotenv-path` | Dotenv file path | `.env` in the current working directory; missing file allowed |
-| `--config-path` | JSON config file path | `$XDG_CONFIG_HOME/codex-imagen/codex-imagen.json` (fallback `~/.config/...`); missing file allowed |
-| `--base-url` | Image API base URL | `CODEX_IMAGE_BASE_URL`, else config `baseUrl` |
-| `--api-key-env` | Name of the environment variable holding the API key | `CODEX_IMAGE_API_KEY`, else config `apiKeyEnv`/`apiKey` |
-| `--request-timeout-ms` | Positive integer milliseconds | Config `requestTimeoutMs`, else `300000` |
-| `--help` | — | — |
+| Flag                   | Values                                               | Default                                                                                            |
+| ---------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `--dotenv-path`        | Dotenv file path                                     | `.env` in the current working directory; missing file allowed                                      |
+| `--config-path`        | JSON config file path                                | `$XDG_CONFIG_HOME/codex-imagen/codex-imagen.json` (fallback `~/.config/...`); missing file allowed |
+| `--base-url`           | Image API base URL                                   | `CODEX_IMAGE_BASE_URL`, else config `baseUrl`                                                      |
+| `--api-key-env`        | Name of the environment variable holding the API key | `CODEX_IMAGE_API_KEY`, else config `apiKeyEnv`/`apiKey`                                            |
+| `--request-timeout-ms` | Positive integer milliseconds                        | Config `requestTimeoutMs`, else `300000`                                                           |
+| `--help`               | —                                                    | —                                                                                                  |
 
 ### `generate`
 
@@ -105,21 +105,21 @@ bunx codex-imagen generate \
 
 Required flags: `--prompt`, `--output-path`.
 
-| Flag | Values | Default |
-| --- | --- | --- |
-| `--model` | `gpt-image-2`, `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare` | Config `model`, else `gpt-image-2.6-sunburst` |
-| `--size` | `auto` or `WxH` | `2048x1152` |
-| `--quality` | `low`, `medium`, `high`, `xhigh`, `max`, `auto` | `auto` |
-| `--background` | `transparent`, `opaque`, `auto` | `auto` |
-| `--output-format` | `png`, `jpeg`, `webp`, `gif`, `svg` | `png` |
-| `--output-compression` | Integer `0`–`100` (ignored for `gif`/`svg`) | `100` |
-| `--moderation` | `auto`, `low` | `auto` |
-| `--complexity` | `low`, `medium`, `high` | Omitted (model default `high`) |
-| `--frame-count` | Integer `2`–`64` (`gif` output only) | Omitted (API default `9`) |
-| `--frame-duration-ms` | Integer `20`–`2000` (`gif` output only) | Omitted (API default `200`) |
-| `--user` | String (deprecated, prefer `--safety-identifier`) | — |
-| `--safety-identifier` | Hashed end-user identifier, max 128 chars | — |
-| `--write-txt` | Boolean; use `--write-txt=false` to disable | `true` |
+| Flag                   | Values                                                         | Default                                       |
+| ---------------------- | -------------------------------------------------------------- | --------------------------------------------- |
+| `--model`              | `gpt-image-2`, `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare` | Config `model`, else `gpt-image-2.6-sunburst` |
+| `--size`               | `auto` or `WxH`                                                | `2048x1152`                                   |
+| `--quality`            | `low`, `medium`, `high`, `xhigh`, `max`, `auto`                | `auto`                                        |
+| `--background`         | `transparent`, `opaque`, `auto`                                | `auto`                                        |
+| `--output-format`      | `png`, `jpeg`, `webp`, `gif`, `svg`                            | `png`                                         |
+| `--output-compression` | Integer `0`–`100` (ignored for `gif`/`svg`)                    | `100`                                         |
+| `--moderation`         | `auto`, `low`                                                  | `auto`                                        |
+| `--complexity`         | `low`, `medium`, `high`                                        | Omitted (model default `high`)                |
+| `--frame-count`        | Integer `2`–`64` (`gif` output only)                           | Omitted (API default `9`)                     |
+| `--frame-duration-ms`  | Integer `20`–`2000` (`gif` output only)                        | Omitted (API default `200`)                   |
+| `--user`               | String (deprecated, prefer `--safety-identifier`)              | —                                             |
+| `--safety-identifier`  | Hashed end-user identifier, max 128 chars                      | —                                             |
+| `--write-txt`          | Boolean; use `--write-txt=false` to disable                    | `true`                                        |
 
 ### `edit`
 
