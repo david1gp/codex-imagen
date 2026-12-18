@@ -25,6 +25,9 @@ async function runCli(
   }
   delete childEnvironment.CODEX_IMAGE_BASE_URL
   delete childEnvironment.CODEX_IMAGE_API_KEY
+  // Isolate from the developer's real config file (XDG_CONFIG_HOME, e.g. ~/.config/codex-imagen),
+  // which would otherwise leak baseUrl/apiKeyEnv/model into every test. Callers may override it.
+  childEnvironment.XDG_CONFIG_HOME = join(cwd, ".test-config")
   for (const [key, value] of Object.entries(environment)) {
     if (value === undefined) {
       delete childEnvironment[key]
@@ -33,9 +36,6 @@ async function runCli(
     }
   }
   childEnvironment.STRICLI_NO_COLOR = "1"
-  if (childEnvironment.XDG_CONFIG_HOME === undefined) {
-    childEnvironment.XDG_CONFIG_HOME = join(cwd, ".test-config")
-  }
 
   const child = Bun.spawn([process.execPath, "run", cliPath, ...args], {
     cwd,

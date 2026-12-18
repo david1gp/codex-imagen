@@ -21,6 +21,7 @@
   },
   "scripts": {
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
+    "prepack": "bun run build",
     "format": "biome format --write src package.json tsconfig.json tsconfig.lib.json biome.json",
     "release": "bash ./ops/release.sh",
     "test": "bun test"
