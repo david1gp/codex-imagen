@@ -22,7 +22,9 @@
   "scripts": {
     "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
     "prepack": "bun run build",
-    "format": "biome format --write src package.json tsconfig.json tsconfig.lib.json biome.json",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "lint": "bun lint --no-script",
     "release": "bash ./ops/release.sh",
     "test": "bun test"
   },
@@ -31,7 +33,6 @@
     "valibot": "^1.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@types/bun": "latest",
     "@types/node": "^25.6.0",
     "typescript": "^7.1.2",
